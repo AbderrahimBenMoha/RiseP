@@ -42,10 +42,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 @Composable
+// Écran d'historique des événements et de l'humidité du sol
 fun HistoryScreen(viewModel: PlantViewModel = viewModel()) {
     val historyEvents by viewModel.historyEvents.collectAsState()
     val moistureHistory by viewModel.moistureHistory.collectAsState()
 
+    // On affiche un message si l'historique est vide
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -54,7 +56,7 @@ fun HistoryScreen(viewModel: PlantViewModel = viewModel()) {
     ) {
         Spacer(modifier = Modifier.height(48.dp))
         
-        // Titre de la page (Le sélecteur a été supprimé pour ne garder que 24h implicitement)
+        // Titre de la page
         Text(
             text = "Historique (Dernières 24h)",
             fontSize = 24.sp,
@@ -145,10 +147,7 @@ fun HistoryScreen(viewModel: PlantViewModel = viewModel()) {
     }
 }
 
-// --- Composants réutilisables pour cet écran ---
-
-
-
+// Composant pour afficher une barre verticale représentant l'humidité du sol
 @Composable
 fun Bar(height: Dp, color: Color, label: String) {
     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Bottom) {
@@ -167,6 +166,7 @@ fun Bar(height: Dp, color: Color, label: String) {
     }
 }
 
+// Composant pour afficher un élément de la timeline (événement)
 @Composable
 fun TimelineItem(icon: ImageVector, iconColor: Color, bgColor: Color, title: String, time: String) {
     Row(

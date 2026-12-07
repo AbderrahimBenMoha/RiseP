@@ -16,19 +16,21 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 
+// Écran de liste des plantes, affichant les données en temps réel et permettant la navigation vers les détails
+
 @Composable
+// Fonction principale de l'écran de liste des plantes
 fun PlantListScreen(onNavigateToDetails: (String) -> Unit, viewModel: PlantViewModel = androidx.lifecycle.viewmodel.compose.viewModel()) {
     val plantData by viewModel.plantData.collectAsState()
 
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFFF8F9FA)) // Fond gris très clair
+            .background(Color(0xFFF8F9FA))
             .padding(horizontal = 20.dp)
     ) {
         Spacer(modifier = Modifier.height(48.dp))
         
-        // En-tête : Titre seul
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -64,8 +66,9 @@ fun PlantListScreen(onNavigateToDetails: (String) -> Unit, viewModel: PlantViewM
 }
 
 @Composable
+// Carte représentant une plante avec ses données en temps réel et les actions possibles
 fun PlantCardLive(plantData: FirebasePlantData, plantId: String, plantName: String, onNavigateToDetails: (String) -> Unit, onWaterPlant: () -> Unit) {
-    val isCritical = plantData.soilMoisture < 25
+    val isCritical = plantData.soilMoisture < 1000
     val statusColor = if (isCritical) Color(0xFFE53935) else Color(0xFF4CAF50)
 
     Card(
@@ -91,7 +94,7 @@ fun PlantCardLive(plantData: FirebasePlantData, plantId: String, plantName: Stri
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "🌿 $plantName",
+                        text = "$plantName",
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold,
                         color = Color(0xFF333333)
@@ -111,12 +114,12 @@ fun PlantCardLive(plantData: FirebasePlantData, plantId: String, plantName: Stri
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Text(
-                        text = "💧 ${plantData.soilMoisture}", 
+                        text = "${plantData.soilMoisture}", 
                         color = if (isCritical) Color.Red else Color(0xFF2196F3),
                         fontWeight = FontWeight.Bold
                     )
-                    Text(text = "🌡 ${plantData.temperature}°C", color = Color.Gray)
-                    Text(text = "☀️ ${plantData.lightLevel}lx", color = Color.Gray)
+                    Text(text = "${plantData.temperature}°C", color = Color.Gray)
+                    Text(text = "${plantData.lightLevel}lx", color = Color.Gray)
                 }
 
                 Spacer(modifier = Modifier.height(16.dp))
@@ -135,7 +138,7 @@ fun PlantCardLive(plantData: FirebasePlantData, plantId: String, plantName: Stri
                     }
                     
                     Button(
-                        onClick = onWaterPlant, // Connecté à Firebase via le ViewModel
+                        onClick = onWaterPlant,
                         modifier = Modifier.weight(1f),
                         colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFE3F2FD)),
                         shape = RoundedCornerShape(12.dp),

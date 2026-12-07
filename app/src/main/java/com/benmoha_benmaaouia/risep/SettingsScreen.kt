@@ -32,7 +32,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.google.firebase.auth.FirebaseAuth
 
+// Écran de réglages, affichant les informations de l'utilisateur et permettant la déconnexion
 @Composable
+
+// Fonction principale de l'écran de réglages
 fun SettingsScreen(onLogout: () -> Unit) {
     // Récupération de l'utilisateur connecté via Firebase
     val currentUser = FirebaseAuth.getInstance().currentUser

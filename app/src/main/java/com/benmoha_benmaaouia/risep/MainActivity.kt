@@ -21,6 +21,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.benmoha_benmaaouia.risep.ui.theme.RisePTheme
 
+// Activité principale de l'application RiseP
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -34,6 +35,7 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
+// Fonction principale de l'application RiseP, gérant la navigation et le menu en bas
 fun RisePApp() {
     val navController = rememberNavController()
     
@@ -41,7 +43,7 @@ fun RisePApp() {
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
 
-    // On n'affiche le menu en bas QUE sur le Dashboard, l'Historique et les Réglages
+    // On n'affiche le menu en bas que sur le Dashboard, l'Historique et les Réglages
     val showBottomBar = currentRoute in listOf("dashboard", "history", "settings")
 
     Scaffold(
@@ -146,12 +148,12 @@ fun RisePApp() {
                 HistoryScreen()
             }
             
-            // 5. La route des réglages
+            // La route des réglages
             composable("settings") {
                 SettingsScreen(
                     onLogout = {
                         navController.navigate("login") {
-                            popUpTo(0) { inclusive = true } // On vide tout l'historique de navigation
+                            popUpTo(0) { inclusive = true }
                         }
                     }
                 )

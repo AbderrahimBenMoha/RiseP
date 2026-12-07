@@ -18,6 +18,8 @@ import androidx.compose.ui.unit.sp
 import com.google.firebase.auth.FirebaseAuth
 
 @OptIn(ExperimentalMaterial3Api::class)
+
+// Écran de connexion pour l'application RiseP
 @Composable
 fun LoginScreen(onLoginSuccess: () -> Unit) {
     var email by remember { mutableStateOf("") }
@@ -26,18 +28,18 @@ fun LoginScreen(onLoginSuccess: () -> Unit) {
     var isLoading by remember { mutableStateOf(false) }
     val auth = FirebaseAuth.getInstance()
 
-    // Couleurs basées sur ta maquette
+    // Couleurs basées sur notre maquette
     val buttonGreen = Color(0xFF388E3C)
     val textColor = Color.White
     val fieldBg = Color(0xFFF2F2F2)
 
+    // Conteneur principal avec fond d'écran
     Box(modifier = Modifier.fillMaxSize()) {
-        // Fond avec l'image Monstera
         Image(
             painter = painterResource(id = R.drawable.login_background),
             contentDescription = "Fond d'écran Monstera",
             modifier = Modifier.fillMaxSize(),
-            contentScale = ContentScale.Crop // Pour que l'image remplisse bien tout l'écran
+            contentScale = ContentScale.Crop
         )
         
         Column(
@@ -48,7 +50,6 @@ fun LoginScreen(onLoginSuccess: () -> Unit) {
         ) {
             Spacer(modifier = Modifier.height(80.dp))
             
-            // Logo "Placeholder" circulaire
             Box(
                 modifier = Modifier
                     .size(100.dp)
@@ -121,7 +122,7 @@ fun LoginScreen(onLoginSuccess: () -> Unit) {
                             .addOnCompleteListener { task ->
                                 isLoading = false
                                 if (task.isSuccessful) {
-                                    onLoginSuccess() // Succès : on passe au Dashboard
+                                    onLoginSuccess()
                                 } else {
                                     // Échec : on affiche l'erreur
                                     errorMessage = task.exception?.localizedMessage ?: "Erreur de connexion"
@@ -145,7 +146,6 @@ fun LoginScreen(onLoginSuccess: () -> Unit) {
                 )
             }
 
-            // Affichage du message d'erreur juste sous le bouton
             if (errorMessage != null) {
                 Text(
                     text = errorMessage!!,

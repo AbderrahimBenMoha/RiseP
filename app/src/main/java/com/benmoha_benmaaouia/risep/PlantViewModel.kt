@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-// On adapte le modèle Plant à la structure exacte de ton Firebase JSON
+// Classe représentant les données de la plante reçues depuis Firebase
 data class FirebasePlantData(
     val soilMoisture: Int = 0,
     val temperature: Double = 0.0,
@@ -18,17 +18,20 @@ data class FirebasePlantData(
     val waterLevelOk: Boolean = true
 )
 
+// Classe représentant un point de données d'humidité pour l'historique
 data class MoistureDataPoint(
     val moisture: Int = 0,
     val timestamp: String = ""
 )
 
+// Classe représentant un événement d'historique (ex: arrosage, alerte)
 data class HistoryEvent(
     val type: String = "",
     val message: String = "",
     val timestamp: String = ""
 )
 
+// ViewModel pour gérer les données de la plante et l'état de l'application
 class PlantViewModel : ViewModel() {
     private val database = FirebaseDatabase.getInstance()
     private val deviceRef = database.getReference("devices/esp32_plant_01")
@@ -62,6 +65,7 @@ class PlantViewModel : ViewModel() {
         startListeningToMoistureHistory()
     }
 
+    // Fonction pour écouter les mises à jour de télémétrie depuis Firebase
     private fun startListeningToTelemetry() {
         telemetryRef.addValueEventListener(object : ValueEventListener {
             override fun onDataChange(snapshot: DataSnapshot) {
@@ -77,6 +81,7 @@ class PlantViewModel : ViewModel() {
         })
     }
 
+    // Fonction pour écouter l'état de la pompe depuis Firebase
     private fun startListeningToCommands() {
         commandsRef.child("pumpActive").addValueEventListener(object : ValueEventListener {
             override fun onDataChange(snapshot: DataSnapshot) {
@@ -94,10 +99,12 @@ class PlantViewModel : ViewModel() {
         commandsRef.child("pumpActive").setValue(true)
     }
 
+    // Fonction pour activer ou désactiver l'arrosage automatique
     fun setAutoWatering(enabled: Boolean) {
         configRef.child("autoWatering").setValue(enabled)
     }
 
+    // Fonction pour écouter les changements de configuration (ex: arrosage automatique)
     private fun startListeningToConfig() {
         configRef.child("autoWatering").addValueEventListener(object : ValueEventListener {
             override fun onDataChange(snapshot: DataSnapshot) {
@@ -108,6 +115,7 @@ class PlantViewModel : ViewModel() {
         })
     }
 
+    // Fonction pour écouter l'historique des événements depuis Firebase
     private fun startListeningToHistory() {
         historyRef.addValueEventListener(object : ValueEventListener {
             override fun onDataChange(snapshot: DataSnapshot) {

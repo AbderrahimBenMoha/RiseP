@@ -16,8 +16,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
+// Écran de détails de la plante, affichant les informations en temps réel et les actions possibles
 @OptIn(ExperimentalMaterial3Api::class)
+
 @Composable
+// Fonction principale de l'écran de détails de la plante
 fun PlantDetailScreen(onNavigateBack: () -> Unit, viewModel: PlantViewModel = androidx.lifecycle.viewmodel.compose.viewModel()) {
     // On "observe" les flux de données du ViewModel
     val plantData by viewModel.plantData.collectAsState()
@@ -25,8 +28,8 @@ fun PlantDetailScreen(onNavigateBack: () -> Unit, viewModel: PlantViewModel = an
     val autoWatering by viewModel.autoWatering.collectAsState()
     val historyEvents by viewModel.historyEvents.collectAsState()
 
-    // Règle métier : critique si humidité < 25 (valeur arbitraire pour l'exemple)
-    val isCritical = plantData.soilMoisture < 25 
+    // Règle métier : critique si humidité < 1000 (valeur arbitraire pour l'exemple)
+    val isCritical = plantData.soilMoisture < 1000 
     val mainColor = if (isCritical) Color(0xFFFF5252) else Color(0xFF4CAF50)
 
     Column(
@@ -56,7 +59,7 @@ fun PlantDetailScreen(onNavigateBack: () -> Unit, viewModel: PlantViewModel = an
                 fontWeight = FontWeight.Bold,
                 color = Color(0xFF2E7D32)
             )
-            Spacer(modifier = Modifier.size(48.dp)) // Pour garder le texte centré
+            Spacer(modifier = Modifier.size(48.dp))
         }
 
         Spacer(modifier = Modifier.height(32.dp))
@@ -64,9 +67,7 @@ fun PlantDetailScreen(onNavigateBack: () -> Unit, viewModel: PlantViewModel = an
         // 2. Jauge circulaire d'humidité
         Box(contentAlignment = Alignment.Center) {
             CircularProgressIndicator(
-                // Attention: le capteur analogique peut renvoyer des valeurs > 100. 
-                // Il faudra peut-être une conversion selon la calibration du capteur.
-                progress = { (plantData.soilMoisture / 1000f).coerceIn(0f, 1f) }, // Exemple de normalisation (0-1000)
+                progress = { (plantData.soilMoisture / 1000f).coerceIn(0f, 1f) },
                 modifier = Modifier.size(160.dp),
                 color = mainColor,
                 strokeWidth = 14.dp,
@@ -94,7 +95,7 @@ fun PlantDetailScreen(onNavigateBack: () -> Unit, viewModel: PlantViewModel = an
                 border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFFFCDD2))
             ) {
                 Text(
-                    text = "⚠️ CRITIQUE (Seuil: 25%)",
+                    text = "Attention Critique (Seuil: 1000)",
                     color = Color(0xFFD32F2F),
                     fontWeight = FontWeight.Bold,
                     fontSize = 12.sp,
@@ -164,9 +165,9 @@ fun PlantDetailScreen(onNavigateBack: () -> Unit, viewModel: PlantViewModel = an
                 // Recherche du dernier événement d'arrosage
                 val lastWateringEvent = historyEvents.find { it.message.contains("Arrosage", ignoreCase = true) }
                 val lastWateringText = if (lastWateringEvent != null) {
-                    "🕒 Dernier arrosage : ${com.benmoha_benmaaouia.risep.formatTime(lastWateringEvent.timestamp, "dd/MM à HH:mm")}"
+                    "Dernier arrosage : ${com.benmoha_benmaaouia.risep.formatTime(lastWateringEvent.timestamp, "dd/MM à HH:mm")}"
                 } else {
-                    "🕒 Aucun arrosage récent"
+                    "Aucun arrosage récent"
                 }
 
                 HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp), color = Color(0xFFF0F0F0))
